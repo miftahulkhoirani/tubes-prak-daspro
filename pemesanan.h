@@ -2,9 +2,7 @@
 #include <string.h>
 
 #define MAX_PENUMPANG 5
-
-#ifndef PEMESANAN_H
-#define PEMESANAN_H
+#define MAX_PEMESANAN 500
 
 /* 1. RIWAYAT PEMESANAN */
 
