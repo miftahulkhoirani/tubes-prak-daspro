@@ -11,37 +11,37 @@ struct Penumpang {
 };
 
 // /* 2. STRUCT DATA KERETA */
-// struct Kereta {
-//     int id_kereta;
-//     char nama_kereta[50];
-//     char stasiun_asal[50];
-//     char stasiun_tujuan[50];
-//     char tanggal[20];
-//     char jam_berangkat[10];
-//     char jam_tiba[10];
-//     float harga_ekonomi;
-//     float harga_bisnis;
-//     float harga_eksekutif;
-// };
+struct Kereta {
+int id_kereta;
+char nama_kereta[50];
+char stasiun_asal[50];
+char stasiun_tujuan[50];
+char tanggal[20];
+char jam_berangkat[10];
+char jam_tiba[10];
+float harga_ekonomi;
+float harga_bisnis;
+float harga_eksekutif;
+};
 
 // /* 3. STRUCT DATA KURSI */
-// struct Kursi {
-//     char kelas[20];
-//     char nomor_kursi[10];
-// };
+struct Kursi {
+    char kelas[20];
+    char nomor_kursi[10];
+};
 
 // /* 4. STRUCT DATA PEMESANAN */
-// struct Pemesanan {
-//     int kode_booking;
-//     struct Kereta kereta;
-//     struct Penumpang penumpang[MAX_PENUMPANG];
-//     struct Kursi kursi[MAX_PENUMPANG];
-//     int jumlah_penumpang;
-//     float total_harga;
-//     char metode_pembayaran[30];
-//     char status_pembayaran[20];
-//     char status_pemesanan[20];
-// };
+struct Pemesanan {
+    int kode_booking;
+    struct Kereta kereta;
+    struct Penumpang penumpang[MAX_PENUMPANG];
+    struct Kursi kursi[MAX_PENUMPANG];
+    int jumlah_penumpang;
+    float total_harga;
+    char metode_pembayaran[30];
+    char status_pembayaran[20];
+    char status_pemesanan[20];
+};
 
 /* Data sementara yang digunakan bersama oleh semua file header. */
 struct Pemesanan pesananSekarang;
