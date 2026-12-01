@@ -1,5 +1,5 @@
 #include <stdio.h>
-#include <pemesanan.h>
+
 
 #define MAX_PENUMPANG 5
 #define MAX_PEMESANAN 500
@@ -23,20 +23,6 @@ struct Kereta {
     float harga_ekonomi;
     float harga_bisnis;
     float harga_eksekutif;
-};
-
-// /* 2. STRUCT DATA KERETA */
-struct Kereta {
-int id_kereta;
-char nama_kereta[50];
-char stasiun_asal[50];
-char stasiun_tujuan[50];
-char tanggal[20];
-char jam_berangkat[10];
-char jam_tiba[10];
-float harga_ekonomi;
-float harga_bisnis;
-float harga_eksekutif;
 };
 
 // /* 3. STRUCT DATA KURSI */
