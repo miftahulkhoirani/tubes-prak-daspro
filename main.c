@@ -59,7 +59,7 @@ void bersihkanInput() {
 #include "data_penumpang.h"
 #include "kereta.h"
 #include "kursi.h"  
-#include "tiket.h"
+#include "pembayaran.h"
 #include "pemesanan.h"
 
 int main() {
