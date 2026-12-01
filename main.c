@@ -84,7 +84,6 @@ void bersihkanInput() {
 #include "kursi.h"  
 #include "tiket.h"
 #include "pemesanan.h"
-#include "kereta.h"
 
 int main() {
     int pilihan;
@@ -128,7 +127,7 @@ int main() {
                 konfirmasiPemesanan();
                 break;
             case 6:
-                riwayatPemesanan();
+                tampilkanRiwayatPemesanan();
                 break;
             case 7:
                 batalkanPemesanan();
