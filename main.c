@@ -58,6 +58,7 @@ void bersihkanInput() {
 
 #include "data_penumpang.h"
 #include "pemesanan.h"
+#include "kereta.h"
 
 int main() {
     int pilihan;
