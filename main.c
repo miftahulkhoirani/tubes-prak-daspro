@@ -1,4 +1,6 @@
-#include <stdio.h> 
+#include <stdio.h>
+#include <string.h>
+#include <time.h>
 
 #define MAX_PENUMPANG 5
 #define MAX_PEMESANAN 500
@@ -56,9 +58,61 @@ void bersihkanInput() {
     }
 }
 
+
 int main() {
-    printf("\n==================================\n");
-    printf("    PEMESANAN TIKET KERETA API\n");
-    printf("==================================\n");
+    int pilihan;
+
+    do {
+        printf("\n==================================\n");
+        printf("    PEMESANAN TIKET KERETA API\n");
+        printf("==================================\n");
+        printf("1. Data Penumpang\n");
+        printf("2. Cari Kereta dan Jadwal\n");
+        printf("3. Pilih Kelas dan Kursi\n");
+        printf("4. Perhitungan Harga dan Pembayaran\n");
+        printf("5. Konfirmasi Pemesanan\n");
+        printf("6. Lihat Riwayat Pemesanan\n");
+        printf("7. Batalkan Pemesanan\n");
+        printf("8. Keluar\n");
+        printf("==================================\n");
+        printf("Pilih Menu: ");
+
+        if (scanf("%d", &pilihan) != 1) {
+            printf("Input harus berupa angka!\n");
+            bersihkanInput();
+            pilihan = -1;
+            continue;
+        }
+
+        switch (pilihan) {
+            case 1:
+                inputPenumpang();
+                break;
+            case 2:
+                cariKereta();
+                break;
+            case 3:
+                pilihKursi();
+                break;
+            case 4:
+                pembayaran();
+                break;
+            case 5:
+                konfirmasiPemesanan();
+                break;
+            case 6:
+                riwayatPemesanan();
+                break;
+            case 7:
+                batalkanPemesanan();
+                break;
+            case 8:
+                printf("Terima kasih telah menggunakan layanan kami.\n");
+                break;
+            default:
+                printf("Pilihan tidak tersedia!\n");
+        }
+    } while (pilihan != 8);
+
     return 0;
 }
