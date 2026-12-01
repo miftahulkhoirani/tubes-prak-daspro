@@ -101,7 +101,7 @@ int main() {
                 pembayaran();
                 break;
             case 5:
-                konfirmasiPemesanan();
+                simpanRiwayatPemesanan();
                 break;
             case 6:
                 tampilkanRiwayatPemesanan();
