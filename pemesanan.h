@@ -1,6 +1,3 @@
-#ifndef PEMESANAN_H
-#define PEMESANAN_H
-
 #include <stdio.h>
 #include <string.h>
 
@@ -197,5 +194,3 @@ void batalkanPemesanan() {
         printf("\nKode booking tidak ditemukan!\n");
     }
 }
-
-#endif
