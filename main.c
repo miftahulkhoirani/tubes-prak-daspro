@@ -11,7 +11,6 @@ struct Penumpang {
     int umur;
 };
 
-<<<<<<< HEAD
 /* 2. STRUCT DATA KERETA */
 struct Kereta {
     int id_kereta;
@@ -26,8 +25,6 @@ struct Kereta {
     float harga_eksekutif;
 };
 
-/* 3. STRUCT DATA KURSI */
-=======
 // /* 2. STRUCT DATA KERETA */
 struct Kereta {
 int id_kereta;
@@ -43,17 +40,12 @@ float harga_eksekutif;
 };
 
 // /* 3. STRUCT DATA KURSI */
->>>>>>> reza
 struct Kursi {
     char kelas[20];
     char nomor_kursi[10];
 };
 
-<<<<<<< HEAD
-/* 4. STRUCT DATA PEMESANAN */
-=======
 // /* 4. STRUCT DATA PEMESANAN */
->>>>>>> reza
 struct Pemesanan {
     int kode_booking;
     struct Kereta kereta;
