@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include <string.h>
 
 #ifndef PEMESANAN_H
 #define PEMESANAN_H
