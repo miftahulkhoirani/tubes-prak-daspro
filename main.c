@@ -1,6 +1,4 @@
 #include <stdio.h>
-#include <string.h>
-#include <time.h>
 
 #define MAX_PENUMPANG 5
 #define MAX_PEMESANAN 500
@@ -58,6 +56,8 @@ void bersihkanInput() {
     }
 }
 
+#include "data_penumpang.h"
+#include "pemesanan.h"
 
 int main() {
     int pilihan;
