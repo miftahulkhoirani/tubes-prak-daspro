@@ -9,7 +9,6 @@ char *stasiun[] = {
     "Pematangsiantar"
 };
 
-/* MEMBANDINGKAN DUA TEKS TANPA string.h */
 int bandingString(char a[], char b[]) {
     int i = 0;
 
