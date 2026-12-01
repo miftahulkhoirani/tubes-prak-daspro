@@ -1,4 +1,3 @@
-
 #ifndef PEMESANAN_H
 #define PEMESANAN_H
 
@@ -17,7 +16,7 @@ void simpanRiwayatPemesanan() {
 
     FILE *file;
 
-    file = fopen(FILE_RIWAYAT, "wb");
+    file = fopen(FILE_RIWAYAT, "w");
 
     if (file == NULL) {
         printf("Gagal menyimpan riwayat pemesanan!\n");
@@ -39,7 +38,7 @@ void muatRiwayatPemesanan() {
 
     FILE *file;
 
-    file = fopen(FILE_RIWAYAT, "rb");
+    file = fopen(FILE_RIWAYAT, "r");
 
     if (file == NULL) {
         jumlahRiwayat = 0;
