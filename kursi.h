@@ -1,95 +1,80 @@
-void pilihKursi() {
-    int kursi[4][4] = {0};
-    int baris, kolom, pilihan, pilihanKelas;
-    char namaKelas[20];
+int status_kursi_global[5][21] = {0};
 
-    if (dataPenumpangSiap == 0 || keretaDipilih == 0) {
-        printf("\nSilakan isi data penumpang dan pilih kereta terlebih dahulu!\n");
-        return;
-    }
-
-    printf("====================================\n");
-    printf("       PEMILIHAN KELAS & KURSI\n");
-    printf("====================================\n");
-
-    /* Memilih kelas kereta terlebih dahulu */
-    printf("\nPILIH KELAS KERETA\n");
-    printf("1. Ekonomi   (Rp%.0f)\n", pesananSekarang.kereta.harga_ekonomi);
-    printf("2. Bisnis    (Rp%.0f)\n", pesananSekarang.kereta.harga_bisnis);
-    printf("3. Eksekutif (Rp%.0f)\n", pesananSekarang.kereta.harga_eksekutif);
-    printf("Pilihan Kelas: ");
+void pilih_kelas_dan_kursi(struct KursiInfo *ptr, int *total_harga_ref, int id_kereta, char *nama_kereta) {
+    int pilih_kelas;
     
-    if (scanf("%d", &pilihanKelas) != 1) {
-        printf("Input harus berupa angka!\n");
-        bersihkanInput();
-        return;
-    }
+    printf("\n=== 3. PEMILIHAN KELAS & KURSI ===\n");
+    printf("1. Ekonomi   (Harga Normal)\n");
+    printf("2. Bisnis    (+ Rp 100.000 / tiket)\n");
+    printf("3. Eksekutif (+ Rp 250.000 / tiket)\n");
 
-    if (pilihanKelas == 1) {
-        sprintf(namaKelas, "Ekonomi");
-    } else if (pilihanKelas == 2) {
-        sprintf(namaKelas, "Bisnis");
-    } else if (pilihanKelas == 3) {
-        sprintf(namaKelas, "Eksekutif");
-    } else {
-        printf("Pilihan kelas tidak valid!\n");
-        return;
-    }
-
-    do {
-        printf("\nDENAH KURSI KERETA (%s)\n", namaKelas);
-        printf("     A   B   C   D\n");
-
-        for (int i = 0; i < 4; i++) {
-            printf("%d    ", i + 1);
-            for (int j = 0; j < 4; j++) {
-                if (kursi[i][j] == 0) printf("[O] ");
-                else printf("[X] ");
-            }
-            printf("\n");
-        }
-
-        printf("\nMasukkan nomor baris (1-4): ");
-        if (scanf("%d", &baris) != 1) {
-            printf("Input harus berupa angka!\n");
-            bersihkanInput();
+    while (1) {
+        printf("Pilih Kelas (1-3): ");
+        if (input_angka_aman(1, 3, &pilih_kelas) == 0) {
+            printf("[ERROR] Pilihan kelas tidak valid! Masukkan angka murni 1 - 3.\n");
             continue;
         }
 
-        printf("Pilih kolom (1=A, 2=B, 3=C, 4=D): ");
-        if (scanf("%d", &kolom) != 1) {
-            printf("Input harus berupa angka!\n");
-            bersihkanInput();
-            continue;
-        }
-
-        if (baris < 1 || baris > 4 || kolom < 1 || kolom > 4) {
-            printf("\nNomor kursi tidak valid!\n");
-        } else if (kursi[baris-1][kolom-1] == 1) {
-            printf("\nMaaf, kursi sudah terisi!\n");
+        if (pilih_kelas == 1) {
+            salin_teks((*ptr).kelas, "Ekonomi");
+        } else if (pilih_kelas == 2) {
+            salin_teks((*ptr).kelas, "Bisnis");
+            *total_harga_ref += 100000;
         } else {
-            kursi[baris-1][kolom-1] = 1;
-            kursiDipilih = 1;
-            
-            /* Menyimpan kelas yang dipilih ke data pemesanan penumpang */
-            for(int i = 0; i < pesananSekarang.jumlah_penumpang; i++) {
-                sprintf(pesananSekarang.kursi[i].kelas, "%s", namaKelas);
-                sprintf(pesananSekarang.kursi[i].nomor_kursi, "%d%c", baris, 'A' + kolom - 1);
+            salin_teks((*ptr).kelas, "Eksekutif");
+            *total_harga_ref += 250000;
+        }
+        break;
+    }
+
+    while (1) {
+        printf("Jumlah Tiket (1-4): ");
+        if (input_angka_aman(1, 4, &(*ptr).jumlah_tiket) == 0) {
+            printf("[ERROR] Jumlah tiket minimal 1 dan maksimal 4 (angka murni)!\n");
+            continue;
+        }
+        break;
+    }
+
+    *total_harga_ref = (*total_harga_ref) * (*ptr).jumlah_tiket;
+
+    // Perulangan memilih kursi sebanyak jumlah tiket
+    for (int k = 0; k < (*ptr).jumlah_tiket; k++) {
+        printf("\nDenah Kursi Kereta %s ([XX] = Terisi):\n", nama_kereta);
+        for (int i = 1; i <= 20; i++) {
+            if (status_kursi_global[id_kereta][i] == 1) {
+                printf("[XX] ");
+            } else {
+                printf("[%02d] ", i);
+            }
+            if (i % 4 == 0) printf("\n");
+        }
+
+        int kursi;
+        while (1) {
+            printf("Pilih Nomor Kursi ke-%d (1-20): ", k + 1);
+            if (input_angka_aman(1, 20, &kursi) == 0) {
+                printf("[ERROR] Nomor kursi tidak valid! Masukkan angka murni 1 - 20.\n");
+                continue;
             }
 
-            printf("\nKursi berhasil dipilih!\n");
-            printf("Nomor Kursi: %d%c (%s)\n", baris, 'A' + kolom - 1, namaKelas);
+            int sudah_dipilih = 0;
+            for (int j = 0; j < k; j++) {
+                if ((*ptr).nomor_kursi[j] == kursi) {
+                    sudah_dipilih = 1;
+                    break;
+                }
+            }
+
+            if (sudah_dipilih) {
+                printf("[ERROR] Kursi %02d sudah kamu pilih untuk tiket lain dalam pesanan ini!\n", kursi);
+            } else if (status_kursi_global[id_kereta][kursi] == 0) {
+                (*ptr).nomor_kursi[k] = kursi;
+                status_kursi_global[id_kereta][kursi] = 1;
+                break;
+            } else {
+                printf("[ERROR] Kursi %02d sudah terisi oleh penumpang lain!\n", kursi);
+            }
         }
-
-        printf("\nPilih kursi lagi? (1. Ya / 0. Selesai): ");
-        if (scanf("%d", &pilihan) != 1) {
-            bersihkanInput();
-            break;
-        }
-
-    } while (pilihan == 1);
-
-    printf("\n====================================\n");
-    printf("       PEMILIHAN KURSI SELESAI\n");
-    printf("====================================\n");
+    }
 }
