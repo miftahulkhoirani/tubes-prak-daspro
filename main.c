@@ -1,122 +1,105 @@
 #include <stdio.h>
 
-
-#define MAX_PENUMPANG 5
-#define MAX_PEMESANAN 500
-
-/* 1. STRUCT DATA PENUMPANG */
-struct Penumpang {
+struct DataPenumpang {
     char nama[50];
     char nik[20];
-    int umur;
+    char no_hp[20];
 };
 
-/* 2. STRUCT DATA KERETA */
-struct Kereta {
-    int id_kereta;
-    char nama_kereta[50];
-    char stasiun_asal[50];
-    char stasiun_tujuan[50];
-    char tanggal[20];
-    char jam_berangkat[10];
-    char jam_tiba[10];
-    float harga_ekonomi;
-    float harga_bisnis;
-    float harga_eksekutif;
+struct JadwalKereta {
+    int id;
+    char nama_kereta[30];
+    char rute[40];
+    char jam[10];
+    int harga_dasar;
 };
 
-// /* 3. STRUCT DATA KURSI */
-struct Kursi {
-    char kelas[20];
-    char nomor_kursi[10];
+struct KursiInfo {
+    char kelas[15];
+    int jumlah_tiket;
+    int nomor_kursi[5]; // Array untuk menampung banyak kursi
 };
 
-// /* 4. STRUCT DATA PEMESANAN */
-struct Pemesanan {
-    int kode_booking;
-    struct Kereta kereta;
-    struct Penumpang penumpang[MAX_PENUMPANG];
-    struct Kursi kursi[MAX_PENUMPANG];
-    int jumlah_penumpang;
-    float total_harga;
-    char metode_pembayaran[30];
-    char status_pembayaran[20];
-    char status_pemesanan[20];
+struct PembayaranInfo {
+    int total_harga;
+    char metode_bayar[20];
+    int uang_bayar;
+    int kembalian;
 };
 
-/* Data sementara yang digunakan bersama oleh semua file header. */
-struct Pemesanan pesananSekarang;
-int dataPenumpangSiap = 0;
-int keretaDipilih = 0;
-int kursiDipilih = 0;
-int pembayaranSiap = 0;
-
-void bersihkanInput() {
-    int karakter;
-    while ((karakter = getchar()) != '\n' && karakter != EOF) {
-    }
-}
+struct Tiket {
+    int id_tiket;
+    struct DataPenumpang penumpang;
+    struct JadwalKereta kereta;
+    struct KursiInfo kursi;
+    struct PembayaranInfo pembayaran;
+    int status; 
+};
 
 #include "data_penumpang.h"
 #include "kereta.h"
-#include "kursi.h"  
+#include "kursi.h"
 #include "pembayaran.h"
 #include "pemesanan.h"
 
 int main() {
-    int pilihan;
+    int menu;
+    char input_menu[50];
 
-    do {
-        printf("\n==================================\n");
-        printf("    PEMESANAN TIKET KERETA API\n");
-        printf("==================================\n");
-        printf("1. Data Penumpang\n");
-        printf("2. Cari Kereta dan Jadwal\n");
-        printf("3. Pilih Kelas dan Kursi\n");
-        printf("4. Perhitungan Harga dan Pembayaran\n");
-        printf("5. Konfirmasi Pemesanan\n");
-        printf("6. Lihat Riwayat Pemesanan\n");
-        printf("7. Batalkan Pemesanan\n");
-        printf("8. Keluar\n");
-        printf("==================================\n");
-        printf("Pilih Menu: ");
+    muat_status_kursi();
 
-        if (scanf("%d", &pilihan) != 1) {
-            printf("Input harus berupa angka!\n");
-            bersihkanInput();
-            pilihan = -1;
+    while (1) {
+        printf("\n=========================================\n");
+        printf("    SISTEM PEMESANAN TIKET KERETA API    \n");
+        printf("=========================================\n");
+        printf("1. Pesan Tiket Baru\n");
+        printf("2. Lihat Riwayat Pemesanan\n");
+        printf("3. Batalkan Tiket\n");
+        printf("4. Keluar Program\n");
+        printf("=========================================\n");
+        printf("Pilih Menu (1-4): ");
+
+        scanf(" %[^\n]", input_menu);
+        bersihkan_buffer();
+
+        if (cek_angka_semua(input_menu) == 0) {
+            printf("[ERROR] Input tidak valid! Masukkan angka murni 1 - 4 tanpa huruf.\n");
             continue;
         }
 
-        switch (pilihan) {
-            case 1:
-                inputPenumpang();
-                break;
-            case 2:
-                cariKereta();
-                break;
-            case 3:
-                pilihKursi();
-                break;
-            case 4:
-                pembayaran();
-                break;
-            case 5:
-                simpanRiwayatPemesanan();
-                break;
-            case 6:
-                tampilkanRiwayatPemesanan();
-                break;
-            case 7:
-                batalkanPemesanan();
-                break;
-            case 8:
-                printf("Terima kasih telah menggunakan layanan kami.\n");
-                break;
-            default:
-                printf("Pilihan tidak tersedia!\n");
+        menu = 0;
+        int i = 0;
+        while (input_menu[i] != '\0') {
+            menu = (menu * 10) + (input_menu[i] - '0');
+            i++;
         }
-    } while (pilihan != 8);
+
+        if (menu < 1 || menu > 4) {
+            printf("[ERROR] Pilihan menu tidak valid! Masukkan angka 1 - 4.\n");
+            continue;
+        }
+
+        if (menu == 1) {
+            struct Tiket tiket_baru;
+            tiket_baru.id_tiket = generate_id_tiket();
+
+            input_data_penumpang(&tiket_baru.penumpang);
+            pilih_kereta(&tiket_baru.kereta, &tiket_baru.pembayaran.total_harga);
+            pilih_kelas_dan_kursi(&tiket_baru.kursi, &tiket_baru.pembayaran.total_harga, tiket_baru.kereta.id, tiket_baru.kereta.nama_kereta);
+            
+            if (proses_pembayaran(&tiket_baru) == 1) {
+                simpan_ke_file(tiket_baru);
+            }
+
+        } else if (menu == 2) {
+            lihat_riwayat();
+        } else if (menu == 3) {
+            batalkan_tiket();
+        } else if (menu == 4) {
+            printf("\nTerima kasih telah menggunakan layanan Kereta Api!\n");
+            break;
+        }
+    }
 
     return 0;
 }
