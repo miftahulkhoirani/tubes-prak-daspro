@@ -1,109 +1,59 @@
-void pembayaran() {
-    int bayar, metode, konfirmasi;
-    float hargaSatuan = 0, total = 0;
+int proses_pembayaran(struct Tiket *ptr) {
+    printf("\n=== 4. PEMBAYARAN & KONFIRMASI ===\n");
+    printf("Kereta       : %s (%s)\n", (*ptr).kereta.nama_kereta, (*ptr).kursi.kelas);
+    printf("Jumlah Tiket : %d\n", (*ptr).kursi.jumlah_tiket);
+    printf("Total Tagihan: Rp %d\n", (*ptr).pembayaran.total_harga);
+    printf("----------------------------------\n");
+    printf("Metode Pembayaran:\n");
+    printf("1. Transfer Virtual Account\n");
+    printf("2. E-Wallet (QRIS)\n");
+    printf("3. Tunai di Loket\n");
 
-    /* Validasi apakah tahapan sebelumnya sudah diselesaikan */
-    if (dataPenumpangSiap == 0 || keretaDipilih == 0 || kursiDipilih == 0) {
-        printf("\nSilakan lengkapi Data Penumpang, Pilih Kereta, dan Pilih Kursi terlebih dahulu!\n");
-        return;
-    }
-
-    /* Mengambil harga otomatis berdasarkan kelas yang dipilih di menu kursi */
-    if (bandingString(pesananSekarang.kursi[0].kelas, "Ekonomi")) {
-        hargaSatuan = pesananSekarang.kereta.harga_ekonomi;
-    } 
-    else if (bandingString(pesananSekarang.kursi[0].kelas, "Bisnis")) {
-        hargaSatuan = pesananSekarang.kereta.harga_bisnis;
-    } 
-    else if (bandingString(pesananSekarang.kursi[0].kelas, "Eksekutif")) {
-        hargaSatuan = pesananSekarang.kereta.harga_eksekutif;
-    }
-
-    total = hargaSatuan * pesananSekarang.jumlah_penumpang;
-    pesananSekarang.total_harga = total;
-
-    printf("\n===== PERHITUNGAN HARGA DAN PEMBAYARAN =====\n");
-    printf("Nama Pemesan : %s\n", pesananSekarang.penumpang[0].nama);
-    printf("Rute         : %s - %s\n", pesananSekarang.kereta.stasiun_asal, pesananSekarang.kereta.stasiun_tujuan);
-    printf("Kereta       : %s\n", pesananSekarang.kereta.nama_kereta);
-    printf("Kelas        : %s\n", pesananSekarang.kursi[0].kelas);
-    printf("Tanggal      : %s\n", pesananSekarang.kereta.tanggal);
-    printf("Jumlah       : %d orang\n", pesananSekarang.jumlah_penumpang);
-    printf("Total Harga  : Rp%.0f\n", total);
-
-    printf("\nLanjut bayar? (1. Ya / 2. Tidak): ");
-    if (scanf("%d", &konfirmasi) != 1) {
-        printf("Input tidak valid!\n");
-        bersihkanInput();
-        return;
-    }
-    if (konfirmasi != 1) return;
-
-    printf("\n===== METODE PEMBAYARAN =====\n");
-    printf("1. QRIS\n2. Transfer Bank\n3. E-Wallet\n");
-    printf("Pilihan: ");
-    
-    if (scanf("%d", &bayar) != 1) {
-        printf("Input harus berupa angka!\n");
-        bersihkanInput();
-        return;
-    }
-
-    if (bayar == 1) {
-        printf("\nQRIS SIMULASI [QR CODE]\n");
-        sprintf(pesananSekarang.metode_pembayaran, "QRIS");
-    }
-    else if (bayar == 2) {
-        printf("\nPILIH BANK\n1. BCA\n2. BRI\n3. BNI\n4. Mandiri\n");
-        printf("Pilihan: ");
-        if (scanf("%d", &metode) != 1 || metode < 1 || metode > 4) {
-            printf("Pilihan bank tidak valid!\n");
-            bersihkanInput();
-            return;
+    int metode;
+    while (1) {
+        printf("Pilih Metode (1-3): ");
+        if (input_angka_aman(1, 3, &metode) == 0) {
+            printf("[ERROR] Pilih metode angka murni 1 sampai 3!\n");
+            continue;
         }
 
-        printf("Nomor VA: 88081234567890\n");
-        sprintf(pesananSekarang.metode_pembayaran, "Transfer Bank");
+        if (metode == 1) salin_teks((*ptr).pembayaran.metode_bayar, "Virtual Account");
+        else if (metode == 2) salin_teks((*ptr).pembayaran.metode_bayar, "QRIS");
+        else salin_teks((*ptr).pembayaran.metode_bayar, "Tunai Loket");
+        break;
     }
-    else if (bayar == 3) {
-        printf("\nPILIH E-WALLET\n1. DANA\n2. OVO\n3. GoPay\n4. ShopeePay\n");
-        printf("Pilihan: ");
-        if (scanf("%d", &metode) != 1 || metode < 1 || metode > 4) {
-            printf("Pilihan e-wallet tidak valid!\n");
-            bersihkanInput();
-            return;
+
+    int uang_bayar;
+    while (1) {
+        printf("Masukkan Nominal Pembayaran (Rp): ");
+        if (input_angka_aman((*ptr).pembayaran.total_harga, 2000000000, &uang_bayar) == 0) {
+            printf("[ERROR] Nominal pembayaran harus berupa angka murni dan minimal Rp %d!\n", (*ptr).pembayaran.total_harga);
+            continue;
         }
-
-        printf("Nomor pembayaran: 081234567890\n");
-        sprintf(pesananSekarang.metode_pembayaran, "E-Wallet");
-    }
-    else {
-        printf("Pilihan pembayaran tidak tersedia!\n");
-        return;
-    }
-
-    printf("Total pembayaran: Rp%.0f\n", total);
-    printf("\n1. Sudah bayar\n2. Belum bayar\nPilihan: ");
-    if (scanf("%d", &konfirmasi) != 1) {
-        printf("Input tidak valid!\n");
-        bersihkanInput();
-        return;
-    }
-
-    if (konfirmasi == 1) {
-        pembayaranSiap = 1;
-        sprintf(pesananSekarang.status_pembayaran, "LUNAS");
         
-        printf("\n===== E-TICKET KERETA =====\n");
-        printf("Nama   : %s\n", pesananSekarang.penumpang[0].nama);
-        printf("Rute   : %s - %s\n", pesananSekarang.kereta.stasiun_asal, pesananSekarang.kereta.stasiun_tujuan);
-        printf("Kereta : %s (%s)\n", pesananSekarang.kereta.nama_kereta, pesananSekarang.kursi[0].kelas);
-        printf("Tanggal: %s\n", pesananSekarang.kereta.tanggal);
-        printf("Total  : Rp%.0f\n", total);
-        printf("Status : LUNAS (SIMULASI)\n");
-        printf("===========================\n");
-    } else {
-        sprintf(pesananSekarang.status_pembayaran, "BELUM LUNAS");
-        printf("\nPembayaran belum selesai.\n");
+        int kembalian = uang_bayar - (*ptr).pembayaran.total_harga;
+        printf("\n[SUKSES] Pembayaran Berhasil! Kembalian: Rp %d\n", kembalian);
+        (*ptr).status = 1;
+        break;
     }
+
+    printf("\n=========================================\n");
+    printf("          E-TICKET KERETA API            \n");
+    printf("=========================================\n");
+    printf("Kode Booking : KAI-%d\n", (*ptr).id_tiket);
+    printf("Nama         : %s\n", (*ptr).penumpang.nama);
+    printf("NIK          : %s\n", (*ptr).penumpang.nik);
+    printf("Kereta       : %s (%s)\n", (*ptr).kereta.nama_kereta, (*ptr).kursi.kelas);
+    printf("Rute & Jam   : %s | %s WIB\n", (*ptr).kereta.rute, (*ptr).kereta.jam);
+    printf("Kursi / Jml  : ");
+    for (int j = 0; j < (*ptr).kursi.jumlah_tiket; j++) {
+        printf("No. %02d", (*ptr).kursi.nomor_kursi[j]);
+        if (j < (*ptr).kursi.jumlah_tiket - 1) printf(", ");
+    }
+    printf(" (%d Tiket)\n", (*ptr).kursi.jumlah_tiket);
+    printf("Total Bayar  : Rp %d (%s)\n", (*ptr).pembayaran.total_harga, (*ptr).pembayaran.metode_bayar);
+    printf("Status       : LUNAS / AKTIF\n");
+    printf("=========================================\n");
+
+    return 1;
 }
